@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Daftar-e-Ajgubi</title>
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#29372c}canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}#loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#f4e6c9;font:18px Georgia,serif;pointer-events:none}progress{margin:16px auto;width:220px;accent-color:#caab65}</style>
+</head><body><canvas id="canvas" tabindex="0"></canvas><div id="loading"><span>Unlocking the bureau…</span><progress id="progress"></progress></div>
+<script src="index.js"></script><script>
+const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":77100628,"index.wasm":1350802},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const engine=new Engine(config);
+window.bureauEmit=function(payload){window.parent.postMessage({source:'office-godot',payload:JSON.parse(payload)},location.origin);};
+window.addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==window.parent||event.data?.source!=='office-shell')return;if(event.data.command.type==='focus')document.getElementById('canvas').focus();if(window.bureauReceive)window.bureauReceive(JSON.stringify(event.data.command));});
+const movingKeys={};
+for(const type of ['keydown','keyup'])window.addEventListener(type,event=>{
+  const key=event.key.toLowerCase();
+  if(['w','a','s','d','shift'].includes(key)){
+    event.preventDefault();if(type==='keydown')movingKeys[key]=true;else delete movingKeys[key];
+    window.bureauReceive?.(JSON.stringify({type:'keys',keys:movingKeys}));
+  }
+  if(type==='keydown'&&!event.repeat&&['m','escape'].includes(key))window.bureauEmit(JSON.stringify({event:'shortcut',data:{key}}));
+});
+window.addEventListener('blur',()=>{for(const key in movingKeys)delete movingKeys[key];window.bureauReceive?.(JSON.stringify({type:'keys',keys:movingKeys}));});
+window.addEventListener('contextmenu',event=>event.preventDefault());
+engine.startGame({canvas:document.getElementById('canvas'),onProgress:(done,total)=>{const p=document.getElementById('progress');if(total){p.max=total;p.value=done;}}})
+.then(()=>document.getElementById('loading').remove())
+.catch(error=>{document.getElementById('loading').textContent='The bureau could not open. Please reload.';window.bureauEmit(JSON.stringify({event:'error',data:{message:String(error)}}));});
+</script></body></html>
+
