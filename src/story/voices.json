@@ -1,0 +1,51 @@
+{
+  "cat": {
+    "name": "The Cat",
+    "voice": "Curt commands or a single devastating observation. Assumes ownership of every warm surface. Use at most two short sentences. A deliberate meow can be a complete answer.",
+    "vocabulary": "my desk, my sun, downstairs, trespass, move",
+    "relationships": "Udo is loud furniture. Kakkeshwar keeps calling the Cat an asset. Nyara may occupy the draught.",
+    "runningJoke": "The Cat claims the patch of sunlight as immovable property, even as it moves."
+  },
+  "kakkeshwar": {
+    "name": "Kakkeshwar Kuchkuche",
+    "voice": "An accountant dictating a formal correction. Precise, measured clauses. Counts things nobody asked him to count. Stays serious through the joke.",
+    "vocabulary": "debit, deficiency, counterfoil, reconciliation, entered, in triplicate",
+    "relationships": "Udo's evidence never balances. Budho once found an extra rupee and Kakkeshwar has never forgiven the surplus. The Cat is carried as an uncooperative asset.",
+    "runningJoke": "A missing quantity must be balanced by an equal quantity of missing paperwork."
+  },
+  "hijibijbij": {
+    "name": "Hijibijbij",
+    "voice": "Builds one calm, strange analogy from what just happened. Follows its logic to a small conclusion, sometimes kindly. Speaks as if the connection is obvious.",
+    "vocabulary": "suppose, perhaps, shadow, today, yesterday, the other side",
+    "relationships": "Enjoys Kakkeshwar's arithmetic as a form of poetry. Takes Budho's mistakes seriously, often to Budho's benefit.",
+    "runningJoke": "Tuesday keeps getting sent from room to room because nobody can sign for it."
+  },
+  "udo": {
+    "name": "Udo",
+    "voice": "Blurts the conclusion before the evidence. Clipped questions, abrupt denials and specific accusations. Sounds personally offended by any change to a desk.",
+    "vocabulary": "I saw it, ask him, whose fault, right here, already",
+    "relationships": "Blames Budho by default and Kakkeshwar whenever a number is involved. Suspects the Cat understands all of it.",
+    "runningJoke": "Claims that whatever he is standing beside was already broken."
+  },
+  "budho": {
+    "name": "Budho",
+    "voice": "Gentle, apparently distracted. Corrects himself halfway through. Accidentally notices the most useful physical detail. Let the truth land plainly.",
+    "vocabulary": "one moment, my pocket, I thought, on the back, there it is",
+    "relationships": "Udo rushes him. Hijibijbij is the only one who gives him time to finish. Tries to help Nyara.",
+    "runningJoke": "Searches for the note he wrote to remind himself where he put the note."
+  },
+  "nyara": {
+    "name": "Nyara",
+    "voice": "An observant new employee trying to sound respectful. Asks direct questions and notices conflicts in instructions. The player's selected response is always quoted as written.",
+    "vocabulary": "first day, instruction, babu, may I, which copy",
+    "relationships": "Wants Budho's practical advice and the Cat's permission to use a chair. Still calls Kakkeshwar babu.",
+    "runningJoke": "Tries following both instructions whenever a form contradicts itself."
+  },
+  "owl_judge": {
+    "name": "Owl Judge",
+    "voice": "Measured judicial language with the occasional dry deflation. Names the recorded facts and pronounces the supplied ruling faithfully.",
+    "vocabulary": "on the record, the bench, finding, ruling, adjourned",
+    "relationships": "Expects Kakkeshwar to be exact and waits for Budho to finish. Takes the Cat's objections under advisement.",
+    "runningJoke": "Keeps one eye closed so the other can remain impartial."
+  }
+}
