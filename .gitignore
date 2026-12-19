@@ -1,0 +1,22 @@
+.env
+.env.*
+!.env.example
+.venv/
+.local/
+__pycache__/
+node_modules/
+dist/
+test-results/
+playwright-report/
+.playwright-mcp/
+godot/.godot/
+*.blend[0-9]*
+*.tsbuildinfo
+*.log
+
+# Local integration results and conversation captures.
+/art-source/quality-review/*live*.json
+/art-source/quality-review/bureau-browser-voice.json
+/art-source/quality-review/bureau-recommendation.md
+/art-source/quality-review/haunted-wardrobe-history.png
+/art-source/quality-review/haunted-director-court.png
