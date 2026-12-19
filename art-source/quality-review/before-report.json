@@ -1,0 +1,614 @@
+{
+  "scene": "Scene",
+  "collections": [
+    {
+      "name": "ROOM \u00b7 exterior",
+      "objects": 368,
+      "meshes": 360,
+      "objects_without_uv": 0,
+      "materials": [
+        "aged paper",
+        "blackened timber",
+        "bottle green waistcoat",
+        "cream muzzle",
+        "crow feather \u00b7 blue black",
+        "dark glass eyes",
+        "face \u00b7 amber umber",
+        "faded madder",
+        "feather sheen",
+        "forged iron",
+        "ginger cat fur",
+        "ink blue wool",
+        "limewash \u00b7 sun worn",
+        "muslin",
+        "old blue slate",
+        "old teak edge",
+        "smoky bottle glass",
+        "tarnished brass",
+        "teak \u00b7 hand rubbed",
+        "warm brown skin",
+        "warm opal lamp",
+        "worn grey stone"
+      ],
+      "hidden_viewport": false,
+      "hidden_render": false
+    },
+    {
+      "name": "ROOM \u00b7 side-lane",
+      "objects": 275,
+      "meshes": 268,
+      "objects_without_uv": 0,
+      "materials": [
+        "aged paper",
+        "blackened timber",
+        "bottle green waistcoat",
+        "cream muzzle",
+        "crow feather \u00b7 blue black",
+        "damp ochre shadow",
+        "dark glass eyes",
+        "face \u00b7 amber umber",
+        "faded madder",
+        "feather sheen",
+        "forged iron",
+        "ginger cat fur",
+        "ink blue wool",
+        "limewash \u00b7 old ivory",
+        "limewash \u00b7 sun worn",
+        "muslin",
+        "old blue slate",
+        "old teak edge",
+        "tarnished brass",
+        "teak \u00b7 hand rubbed",
+        "warm brown skin",
+        "warm opal lamp",
+        "worn grey stone"
+      ],
+      "hidden_viewport": true,
+      "hidden_render": true
+    },
+    {
+      "name": "ROOM \u00b7 tea-stall",
+      "objects": 277,
+      "meshes": 270,
+      "objects_without_uv": 0,
+      "materials": [
+        "aged paper",
+        "blackened timber",
+        "bottle green waistcoat",
+        "cream muzzle",
+        "crow feather \u00b7 blue black",
+        "dark glass eyes",
+        "face \u00b7 amber umber",
+        "faded madder",
+        "feather sheen",
+        "forged iron",
+        "ginger cat fur",
+        "ink blue wool",
+        "limewash \u00b7 old ivory",
+        "limewash \u00b7 sun worn",
+        "muslin",
+        "old blue slate",
+        "old teak edge",
+        "smoky bottle glass",
+        "tarnished brass",
+        "teak \u00b7 hand rubbed",
+        "terracotta tile",
+        "warm brown skin",
+        "warm opal lamp"
+      ],
+      "hidden_viewport": true,
+      "hidden_render": true
+    },
+    {
+      "name": "ROOM \u00b7 reception",
+      "objects": 299,
+      "meshes": 292,
+      "objects_without_uv": 0,
+      "materials": [
+        "aged paper",
+        "blackened timber",
+        "bottle green waistcoat",
+        "cream muzzle",
+        "crow feather \u00b7 blue black",
+        "dark glass eyes",
+        "face \u00b7 amber umber",
+        "faded madder",
+        "feather sheen",
+        "forged iron",
+        "ginger cat fur",
+        "ink blue wool",
+        "ledger ink",
+        "limewash \u00b7 sun worn",
+        "muslin",
+        "old blue slate",
+        "old teak edge",
+        "smoky bottle glass",
+        "tarnished brass",
+        "teak \u00b7 hand rubbed",
+        "warm brown skin",
+        "warm opal lamp",
+        "worn grey stone"
+      ],
+      "hidden_viewport": true,
+      "hidden_render": true
+    },
+    {
+      "name": "ROOM \u00b7 main-hall",
+      "objects": 451,
+      "meshes": 444,
+      "objects_without_uv": 0,
+      "materials": [
+        "aged paper",
+        "blackened timber",
+        "bottle green waistcoat",
+        "cream muzzle",
+        "crow feather \u00b7 blue black",
+        "dark glass eyes",
+        "face \u00b7 amber umber",
+        "faded madder",
+        "feather sheen",
+        "forged iron",
+        "ginger cat fur",
+        "ink blue wool",
+        "ledger ink",
+        "limewash \u00b7 old ivory",
+        "limewash \u00b7 sun worn",
+        "muslin",
+        "old blue slate",
+        "old teak edge",
+        "smoky bottle glass",
+        "tarnished brass",
+        "teak \u00b7 hand rubbed",
+        "warm brown skin",
+        "warm opal lamp"
+      ],
+      "hidden_viewport": true,
+      "hidden_render": true
+    },
+    {
+      "name": "ROOM \u00b7 accounting",
+      "objects": 409,
+      "meshes": 403,
+      "objects_without_uv": 0,
+      "materials": [
+        "aged paper",
+        "blackened timber",
+        "bottle green waistcoat",
+        "cream muzzle",
+        "crow feather \u00b7 blue black",
+        "dark glass eyes",
+        "face \u00b7 amber umber",
+        "faded madder",
+        "feather sheen",
+        "forged iron",
+        "ginger cat fur",
+        "ink blue wool",
+        "ledger ink",
+        "limewash \u00b7 old ivory",
+        "limewash \u00b7 sun worn",
+        "muslin",
+        "old blue slate",
+        "old teak edge",
+        "smoky bottle glass",
+        "tarnished brass",
+        "teak \u00b7 hand rubbed",
+        "warm brown skin",
+        "warm opal lamp"
+      ],
+      "hidden_viewport": true,
+      "hidden_render": true
+    },
+    {
+      "name": "ROOM \u00b7 archive",
+      "objects": 490,
+      "meshes": 484,
+      "objects_without_uv": 0,
+      "materials": [
+        "aged paper",
+        "blackened timber",
+        "bottle green waistcoat",
+        "cream muzzle",
+        "crow feather \u00b7 blue black",
+        "damp ochre shadow",
+        "dark glass eyes",
+        "face \u00b7 amber umber",
+        "faded madder",
+        "feather sheen",
+        "forged iron",
+        "ginger cat fur",
+        "ink blue wool",
+        "ledger ink",
+        "limewash \u00b7 sun worn",
+        "muslin",
+        "old blue slate",
+        "old teak edge",
+        "tarnished brass",
+        "teak \u00b7 hand rubbed",
+        "warm brown skin",
+        "warm opal lamp"
+      ],
+      "hidden_viewport": true,
+      "hidden_render": true
+    },
+    {
+      "name": "ROOM \u00b7 director",
+      "objects": 309,
+      "meshes": 303,
+      "objects_without_uv": 0,
+      "materials": [
+        "aged paper",
+        "blackened timber",
+        "bottle green waistcoat",
+        "cream muzzle",
+        "crow feather \u00b7 blue black",
+        "dark glass eyes",
+        "face \u00b7 amber umber",
+        "faded madder",
+        "feather sheen",
+        "forged iron",
+        "ginger cat fur",
+        "ink blue wool",
+        "ledger ink",
+        "limewash \u00b7 sun worn",
+        "muslin",
+        "old blue slate",
+        "old teak edge",
+        "smoky bottle glass",
+        "tarnished brass",
+        "teak \u00b7 hand rubbed",
+        "warm brown skin",
+        "warm opal lamp"
+      ],
+      "hidden_viewport": true,
+      "hidden_render": true
+    },
+    {
+      "name": "ROOM \u00b7 corridor",
+      "objects": 349,
+      "meshes": 337,
+      "objects_without_uv": 0,
+      "materials": [
+        "aged paper",
+        "blackened timber",
+        "bottle green waistcoat",
+        "cream muzzle",
+        "crow feather \u00b7 blue black",
+        "damp ochre shadow",
+        "dark glass eyes",
+        "face \u00b7 amber umber",
+        "faded madder",
+        "feather sheen",
+        "forged iron",
+        "ginger cat fur",
+        "ink blue wool",
+        "ledger ink",
+        "limewash \u00b7 sun worn",
+        "muslin",
+        "old blue slate",
+        "old teak edge",
+        "tarnished brass",
+        "teak \u00b7 hand rubbed",
+        "warm brown skin",
+        "warm opal lamp"
+      ],
+      "hidden_viewport": true,
+      "hidden_render": true
+    }
+  ],
+  "materials": [
+    {
+      "name": "aged paper",
+      "base_color": [
+        0.7699999809265137,
+        0.6600000262260437,
+        0.46000000834465027,
+        1.0
+      ],
+      "roughness": 0.7200000286102295,
+      "metallic": 0.0,
+      "has_image_texture": false
+    },
+    {
+      "name": "blackened timber",
+      "base_color": [
+        0.0949999988079071,
+        0.054999999701976776,
+        0.03099999949336052,
+        1.0
+      ],
+      "roughness": 0.7200000286102295,
+      "metallic": 0.0,
+      "has_image_texture": false
+    },
+    {
+      "name": "bottle green waistcoat",
+      "base_color": [
+        0.11999999731779099,
+        0.23000000417232513,
+        0.15000000596046448,
+        1.0
+      ],
+      "roughness": 0.7200000286102295,
+      "metallic": 0.0,
+      "has_image_texture": false
+    },
+    {
+      "name": "cream muzzle",
+      "base_color": [
+        0.8199999928474426,
+        0.6800000071525574,
+        0.44999998807907104,
+        1.0
+      ],
+      "roughness": 0.7200000286102295,
+      "metallic": 0.0,
+      "has_image_texture": false
+    },
+    {
+      "name": "crow feather \u00b7 blue black",
+      "base_color": [
+        0.03500000014901161,
+        0.054999999701976776,
+        0.07500000298023224,
+        1.0
+      ],
+      "roughness": 0.47999998927116394,
+      "metallic": 0.0,
+      "has_image_texture": false
+    },
+    {
+      "name": "damp ochre shadow",
+      "base_color": [
+        0.27000001072883606,
+        0.20000000298023224,
+        0.14000000059604645,
+        1.0
+      ],
+      "roughness": 0.7200000286102295,
+      "metallic": 0.0,
+      "has_image_texture": false
+    },
+    {
+      "name": "dark glass eyes",
+      "base_color": [
+        0.02500000037252903,
+        0.017999999225139618,
+        0.012000000104308128,
+        1.0
+      ],
+      "roughness": 0.11999999731779099,
+      "metallic": 0.0,
+      "has_image_texture": false
+    },
+    {
+      "name": "face \u00b7 amber umber",
+      "base_color": [
+        0.6000000238418579,
+        0.3700000047683716,
+        0.2199999988079071,
+        1.0
+      ],
+      "roughness": 0.7200000286102295,
+      "metallic": 0.0,
+      "has_image_texture": false
+    },
+    {
+      "name": "faded madder",
+      "base_color": [
+        0.36000001430511475,
+        0.11999999731779099,
+        0.07500000298023224,
+        1.0
+      ],
+      "roughness": 0.7200000286102295,
+      "metallic": 0.0,
+      "has_image_texture": false
+    },
+    {
+      "name": "feather sheen",
+      "base_color": [
+        0.10999999940395355,
+        0.1599999964237213,
+        0.20000000298023224,
+        1.0
+      ],
+      "roughness": 0.3799999952316284,
+      "metallic": 0.0,
+      "has_image_texture": false
+    },
+    {
+      "name": "forged iron",
+      "base_color": [
+        0.09000000357627869,
+        0.10000000149011612,
+        0.0949999988079071,
+        1.0
+      ],
+      "roughness": 0.3499999940395355,
+      "metallic": 0.6499999761581421,
+      "has_image_texture": false
+    },
+    {
+      "name": "ginger cat fur",
+      "base_color": [
+        0.5799999833106995,
+        0.30000001192092896,
+        0.11999999731779099,
+        1.0
+      ],
+      "roughness": 0.7200000286102295,
+      "metallic": 0.0,
+      "has_image_texture": false
+    },
+    {
+      "name": "ink blue wool",
+      "base_color": [
+        0.0949999988079071,
+        0.15000000596046448,
+        0.2199999988079071,
+        1.0
+      ],
+      "roughness": 0.7200000286102295,
+      "metallic": 0.0,
+      "has_image_texture": false
+    },
+    {
+      "name": "ledger ink",
+      "base_color": [
+        0.1899999976158142,
+        0.10999999940395355,
+        0.07000000029802322,
+        1.0
+      ],
+      "roughness": 0.7200000286102295,
+      "metallic": 0.0,
+      "has_image_texture": false
+    },
+    {
+      "name": "limewash \u00b7 old ivory",
+      "base_color": [
+        0.5199999809265137,
+        0.38999998569488525,
+        0.25,
+        1.0
+      ],
+      "roughness": 0.7200000286102295,
+      "metallic": 0.0,
+      "has_image_texture": false
+    },
+    {
+      "name": "limewash \u00b7 sun worn",
+      "base_color": [
+        0.699999988079071,
+        0.5699999928474426,
+        0.3799999952316284,
+        1.0
+      ],
+      "roughness": 0.7200000286102295,
+      "metallic": 0.0,
+      "has_image_texture": false
+    },
+    {
+      "name": "muslin",
+      "base_color": [
+        0.7599999904632568,
+        0.6499999761581421,
+        0.46000000834465027,
+        1.0
+      ],
+      "roughness": 0.7200000286102295,
+      "metallic": 0.0,
+      "has_image_texture": false
+    },
+    {
+      "name": "old blue slate",
+      "base_color": [
+        0.11999999731779099,
+        0.20000000298023224,
+        0.2199999988079071,
+        1.0
+      ],
+      "roughness": 0.7200000286102295,
+      "metallic": 0.0,
+      "has_image_texture": false
+    },
+    {
+      "name": "old teak edge",
+      "base_color": [
+        0.4000000059604645,
+        0.2199999988079071,
+        0.08500000089406967,
+        1.0
+      ],
+      "roughness": 0.7200000286102295,
+      "metallic": 0.0,
+      "has_image_texture": false
+    },
+    {
+      "name": "smoky bottle glass",
+      "base_color": [
+        0.18000000715255737,
+        0.3100000023841858,
+        0.25,
+        1.0
+      ],
+      "roughness": 0.18000000715255737,
+      "metallic": 0.2199999988079071,
+      "has_image_texture": false
+    },
+    {
+      "name": "tarnished brass",
+      "base_color": [
+        0.550000011920929,
+        0.3400000035762787,
+        0.10000000149011612,
+        1.0
+      ],
+      "roughness": 0.30000001192092896,
+      "metallic": 0.7200000286102295,
+      "has_image_texture": false
+    },
+    {
+      "name": "teak \u00b7 hand rubbed",
+      "base_color": [
+        0.20000000298023224,
+        0.0949999988079071,
+        0.041999999433755875,
+        1.0
+      ],
+      "roughness": 0.7200000286102295,
+      "metallic": 0.0,
+      "has_image_texture": false
+    },
+    {
+      "name": "terracotta tile",
+      "base_color": [
+        0.3199999928474426,
+        0.1599999964237213,
+        0.10000000149011612,
+        1.0
+      ],
+      "roughness": 0.7200000286102295,
+      "metallic": 0.0,
+      "has_image_texture": false
+    },
+    {
+      "name": "warm brown skin",
+      "base_color": [
+        0.4699999988079071,
+        0.27000001072883606,
+        0.15000000596046448,
+        1.0
+      ],
+      "roughness": 0.7200000286102295,
+      "metallic": 0.0,
+      "has_image_texture": false
+    },
+    {
+      "name": "warm opal lamp",
+      "base_color": [
+        0.949999988079071,
+        0.6299999952316284,
+        0.2199999988079071,
+        1.0
+      ],
+      "roughness": 0.23999999463558197,
+      "metallic": 0.10000000149011612,
+      "has_image_texture": false
+    },
+    {
+      "name": "worn grey stone",
+      "base_color": [
+        0.25,
+        0.23000000417232513,
+        0.1899999976158142,
+        1.0
+      ],
+      "roughness": 0.7200000286102295,
+      "metallic": 0.0,
+      "has_image_texture": false
+    }
+  ],
+  "camera_count_before_review": 0,
+  "light_count_before_review": 0
+}
