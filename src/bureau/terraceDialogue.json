@@ -1,0 +1,32 @@
+[
+  {
+    "speaker": "nalin",
+    "text": "Ah! No, no! We were checking the water in the tank!",
+    "spoken_text": "[surprise-ah] না, না! ট্যাঙ্কের জল দেখছিলাম!",
+    "emotion": "startled"
+  },
+  {
+    "speaker": "charu",
+    "text": "Are you talking about my water?",
+    "spoken_text": "তুমি কি আমার জলের কথা বলছো?",
+    "emotion": "teasing"
+  },
+  {
+    "speaker": "nalin",
+    "text": "Oh, come on... Calm down now. Nyara-da is here!",
+    "spoken_text": "আরে... এখন তো শান্ত হও, ন্যাড়াদা এসে গেছে!",
+    "emotion": "flustered"
+  },
+  {
+    "speaker": "charu",
+    "text": "I can't stand here any longer... Let whoever's watching watch. Come a little closer.",
+    "spoken_text": "আমি আর দাঁড়াতে পারছি না... যার দেখার দেখুক, তুমি একটু এদিকে আসো।",
+    "emotion": "teasing"
+  },
+  {
+    "speaker": "nalin",
+    "text": "Forgive me, Nyara-da. Today I really have to go that way.",
+    "spoken_text": "ক্ষমা করো। আজকে ন্যাড়াদা, আমায় ওইদিকেই যেতে হবে।",
+    "emotion": "pleading"
+  }
+]
