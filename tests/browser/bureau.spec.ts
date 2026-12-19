@@ -1,0 +1,74 @@
+import {test,expect} from '@playwright/test';
+
+test('English letters sit over the Godot world; Nyara can walk and visit adjacent rooms',async({page})=>{
+  test.setTimeout(120000);
+  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+  await page.route('**/api/bureau/session/*',route=>route.fulfill({json:{wallet:100,commissions:[],conversations:[]}}));
+  await page.route('**/api/bureau/dialogue',route=>route.fulfill({json:{id:'test',source:'scripted',scene:'welcome',lines:[{speaker:'old_man',text:'Put your assignment in a letter, Nyara.',spoken_text:'নেড়াবাবু, আপনার কাজটা চিঠিতে লিখে দিন।',emotion:'talking'}]}}));
+  await page.goto('/');
+  await page.getByRole('button',{name:'Mute voices'}).click();
+  await page.getByRole('button',{name:'Begin the day',exact:true}).click();
+  await expect(page.locator('main')).toHaveAttribute('data-room','street');
+  await expect(page.getByRole('heading',{name:'Your assignment letter'})).not.toBeVisible();
+  await page.getByRole('button',{name:'Walk to the front door',exact:true}).click();
+  await expect(page.locator('main')).toHaveAttribute('data-room','reception',{timeout:20000});
+  // The courier physically walks across reception after Nyara enters.
+  await expect(page.getByRole('heading',{name:'Your assignment letter'})).toBeVisible({timeout:15000});
+  await expect(page.getByLabel('Sir, I would like you to—')).toHaveValue(/Research three ways/);
+  expect(await page.locator('[role="dialog"]').innerText()).not.toMatch(/[\u0980-\u09ff]/);
+  await page.setViewportSize({width:390,height:844});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  const sheet=await page.locator('[role="dialog"]').boundingBox();expect(sheet!.x).toBeGreaterThanOrEqual(0);expect(sheet!.width).toBeLessThanOrEqual(390);
+  await page.getByRole('button',{name:'Close this page'}).click();
+  await page.setViewportSize({width:1536,height:1000});
+  await page.evaluate(()=>{(window as any).__snapshot=null;addEventListener('message',event=>{if(event.data?.source==='office-godot'&&event.data.payload?.event==='snapshot')(window as any).__snapshot=event.data.payload.data;});});
+  await expect.poll(()=>page.evaluate(()=>(window as any).__snapshot?.player.x)).not.toBeUndefined();
+  const initial=await page.evaluate(()=>(window as any).__snapshot.player.x);
+  await page.keyboard.down('a');await page.waitForTimeout(700);await page.keyboard.up('a');
+  await expect.poll(()=>page.evaluate(()=>(window as any).__snapshot.player.x)).toBeLessThan(initial-.5);
+  await page.getByRole('button',{name:'Locations M'}).click();
+  await page.getByRole('button',{name:'Walk to Corridor',exact:true}).click();
+  await expect(page.locator('main')).toHaveAttribute('data-room','corridor',{timeout:20000});
+  await page.getByRole('button',{name:'Locations M'}).click();
+  await page.getByRole('button',{name:'Walk to Main Hall',exact:true}).click();
+  await expect(page.locator('main')).toHaveAttribute('data-room','main_hall',{timeout:20000});
+  expect(errors).toEqual([]);
+});
+
+test('the reception telephone calls a remote officer, hangs up, and the corridor leads to Byakoron',async({page})=>{
+  test.setTimeout(150000);
+  const calls:any[]=[];
+  await page.route('**/api/bureau/session/*',route=>route.fulfill({json:{wallet:100,commissions:[],conversations:[]}}));
+  await page.route('**/api/bureau/dialogue',route=>{
+    const input=route.request().postDataJSON();calls.push(input);
+    return route.fulfill({json:{id:'test-'+calls.length,source:'scripted',scene:input.scene,lines:[{speaker:input.speaker,text:input.channel==='telephone'?'I am checking the research from Bhootnath Lane.':'Please put your assignment in a letter.',spoken_text:'আপনার কাজের খবর নিচ্ছি।',emotion:'talking'}]}});
+  });
+  await page.goto('/');
+  await page.getByRole('button',{name:'Mute voices'}).click();
+  await page.getByRole('button',{name:'Begin the day',exact:true}).click();
+  await page.getByRole('button',{name:'Walk to the front door',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Your assignment letter'})).toBeVisible({timeout:25000});
+  await page.getByRole('button',{name:'Close this page'}).click();
+  await page.keyboard.down('a');await page.waitForTimeout(1800);await page.keyboard.up('a');
+  await page.keyboard.down('w');await page.waitForTimeout(550);await page.keyboard.up('w');
+  await page.getByRole('button',{name:'E Use the telephone'}).click();
+  await expect(page.getByRole('heading',{name:'Office telephone'})).toBeVisible();
+  await expect(page.locator('.telephone-directory')).toHaveCSS('display','grid');
+  await page.getByRole('button',{name:/02\s*Budho/}).click();
+  await page.getByLabel('What would you like to ask?').fill('What did the research find?');
+  await page.getByRole('button',{name:'Call Budho',exact:true}).click();
+  await expect(page.getByRole('status')).toHaveText('Connected to Budho');
+  await expect(page.getByRole('dialog')).toContainText('I am checking the research from Bhootnath Lane.');
+  expect(calls.find(call=>call.channel==='telephone')).toMatchObject({speaker:'budho',scene:'chat',user_text:'What did the research find?'});
+  await page.screenshot({path:'art-source/quality-review/connected-telephone.png'});
+  await page.getByRole('button',{name:'Hang up telephone',exact:true}).click();
+  await expect(page.getByRole('dialog')).not.toBeVisible();
+  await page.getByRole('button',{name:'Locations M'}).click();
+  await page.getByRole('button',{name:'Walk to Corridor',exact:true}).click();
+  await expect(page.locator('main')).toHaveAttribute('data-room','corridor',{timeout:20000});
+  await page.screenshot({path:'art-source/quality-review/connected-corridor.png'});
+  await page.getByRole('button',{name:'Locations M'}).click();
+  await page.getByRole('button',{name:'Walk to Director’s Chamber',exact:true}).click();
+  await expect(page.locator('main')).toHaveAttribute('data-room','directors_room',{timeout:20000});
+  await page.screenshot({path:'art-source/quality-review/connected-byakoron.png'});
+});
