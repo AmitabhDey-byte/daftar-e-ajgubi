@@ -29,11 +29,11 @@ export default function Bureau(){
   const [exchange,setExchange]=useState<Exchange|null>(null),[lineIndex,setLineIndex]=useState(0),[sound,setSound]=useState(true),[thinking,setThinking]=useState(false);
   const [music,setMusic]=useState(()=>localStorage.getItem('bureau-background-music')!=='off');
   const tasks=useWorkforce(s=>s.tasks),[follow,setFollow]=useState(false);
-  const stateRef=useRef({entered:false,ready:false,sound:true,snapshot:INITIAL}),pendingWelcome=useRef(false),restored=useRef(false),speechVersion=useRef(0);
+  const stateRef=useRef({entered:false,ready:false,sound:true,busy:false,snapshot:INITIAL}),pendingWelcome=useRef(false),restored=useRef(false),speechVersion=useRef(0);
   const eventChain=useRef(Promise.resolve()),seen=useRef(new Set<string>());
   const line:Line|null=exchange?.lines[lineIndex] ?? null;
   const voice=useVoice(sound && entered && !scaring,thinking?null:line,foley.current);
-  stateRef.current={entered,ready,sound,snapshot};commissionRef.current=commission;sessionRef.current=session;
+  stateRef.current={entered,ready,sound,busy,snapshot};commissionRef.current=commission;sessionRef.current=session;
   const send=useCallback((command:Record<string,unknown>)=>iframe.current?.contentWindow?.postMessage({source:'office-shell',command},location.origin),[]);
   useEffect(()=>{if(voice.playback.playing && line)send({type:'speaking',speaker:line.speaker,seconds:voice.playback.duration});},[voice.playback,line,send]);
   const refresh=useCallback(async()=>{const data=await api<Session>('/session/'+sessionId);setSession(data);return data;},[sessionId]);
@@ -85,17 +85,18 @@ export default function Bureau(){
   },[entered,music,scoreLevel]);
   const active=commission && ['working','courtroom'].includes(commission.phase);
   const offer=active && (commission.incident?.state??'offered')==='offered';
-  const canReport=active && commission.incident?.state!=='reported';
+  const canReport=active && !!incident?.can_report;
+  const replayVerdict=commission?.incident?.state==='reported';
   const scene=exchange?.scene;
   useEffect(()=>{
-    if(!entered || !offer || !awaitingOffer.current || panel || cutaway || snapshot.chaos!=='quiet')return;
+    if(!entered || !offer || !awaitingOffer.current || panel || cutaway || incident?.guest || snapshot.chaos!=='quiet')return;
     if(scene==='assigned' && voice.playback.playing)return;
     const timer=window.setTimeout(()=>{
       awaitingOffer.current=false;
       showCue('offer');
     },thinking?8000:scene==='assigned'?(sound && !voice.url?4300:650):250);
     return ()=>clearTimeout(timer);
-  },[entered,offer,scene,panel,thinking,cutaway,showCue,snapshot.chaos,sound,voice.url,voice.playback.playing]);
+  },[entered,offer,scene,panel,thinking,cutaway,incident?.guest,showCue,snapshot.chaos,sound,voice.url,voice.playback.playing]);
   const rooftopLine=scene==='caught'?line:null;
   useEffect(()=>{
     if(rooftopLine)send({type:'terrace_beat',index:lineIndex});
@@ -161,7 +162,7 @@ export default function Bureau(){
       return;
     }
     if(event==='shortcut'){
-      if(stateRef.current.snapshot.incident?.scene)return;
+      if(stateRef.current.busy || stateRef.current.snapshot.incident?.scene)return;
       if(data.key==='m' && !stateRef.current.snapshot.incident?.guest)setPanel(value=>value==='map'?null:'map');
       if(data.key==='escape'){send({type:'release'});setPanel(null);send({type:'archive',open:false});send({type:'phone_hang_up'});speechVersion.current++;setThinking(false);setExchange(null);}
       return;
@@ -261,7 +262,7 @@ export default function Bureau(){
     const keys:Record<string,boolean>={};
     const down=(event:KeyboardEvent)=>{
       if(event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement)return;
-      if(stateRef.current.snapshot.incident?.scene)return;
+      if(stateRef.current.busy || stateRef.current.snapshot.incident?.scene)return;
       const key=event.key.toLowerCase();
       if(['w','a','s','d','shift'].includes(key)){event.preventDefault();keys[key]=true;send({type:'keys',keys});}
       if(key==='e' && !event.repeat){event.preventDefault();send({type:'interact'});}
@@ -355,7 +356,7 @@ export default function Bureau(){
         {!commission && snapshot.room==='street' && !snapshot.walking_to && <button onClick={()=>send({type:'travel',room:'reception'})}>Walk to the front door <ArrowRight size={15}/></button>}
         {commission?.phase==='courtroom' && !incident?.guest && <button onClick={()=>{if(snapshot.room==='directors_room'){setPanel('result');void say('result');}else send({type:'attend_court'});}}>Attend the court <ArrowRight size={15}/></button>}
         {offer && !incident?.guest && snapshot.chaos==='quiet' && scene!=='offer' && <button onClick={()=>{awaitingOffer.current=false;showCue('offer');}}>Udo’s two-rupee offer <ArrowRight size={15}/></button>}
-        {canReport && !incident?.guest && snapshot.room!=='washroom' && scene!=='offer' && !snapshot.walking_to && snapshot.chaos==='quiet' && <button onClick={()=>send({type:'washroom'})}>Visit the washroom upstairs <ArrowRight size={15}/></button>}
+        {canReport && !incident?.guest && snapshot.room!=='washroom' && scene!=='offer' && !snapshot.walking_to && <button onClick={()=>send({type:'washroom'})}>Visit the washroom upstairs <ArrowRight size={15}/></button>}
         {retryable && <button disabled={resuming} onClick={()=>void resumeTask()}>{resuming?'Resuming…':'Resume the assignment'}</button>}
       </aside>
       {action && !panel && !incident?.guest && <button className="bureau-interact" onClick={()=>send({type:'interact'})}><kbd>E</kbd>{action}<ArrowRight size={17}/></button>}
@@ -380,7 +381,7 @@ export default function Bureau(){
         <button disabled={busy} onClick={leaveGuest}>Keep the money</button>
       </div>}
       {scene==='witness' && canReport && <div className="incident-choices">
-        <button disabled={busy || incident?.guest!=='brahmadaitya'} onClick={()=>void choose('report')}>Tell him about Udo’s bribe</button>
+        <button disabled={busy || incident?.guest!=='brahmadaitya'} onClick={()=>void choose('report')}>{replayVerdict?'Replay Brahmadaitya’s verdict':'Tell him about Udo’s bribe'}</button>
         <button disabled={busy} onClick={leaveGuest}>Say nothing</button>
       </div>}
       <div className="dialogue-foot"><small>{voice.status}</small>{scene==='caught'?<button onClick={advanceRooftop}>{lineIndex<scenes.caught.length-1?'Continue':'Back to the roof'}<ArrowRight size={16}/></button>:exchange && lineIndex<exchange.lines.length-1 && <button onClick={()=>{const index=lineIndex+1;setLineIndex(index);send({type:'speaking',speaker:exchange.lines[index].speaker,seconds:4});}}>Continue<ArrowRight size={16}/></button>}</div>

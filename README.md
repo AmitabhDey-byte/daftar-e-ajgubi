@@ -1,85 +1,87 @@
-# OFFICE.EXE — দপ্তর-এ-আজগুবি
+# OFFICE.EXE · দপ্তর-এ-আজগুবি
 
-A playable 3D office diorama at the Calcutta Bureau of Impossible Affairs, 17 Bhootnath Lane, 1924. **The primary game now runs in Godot, with English UI/subtitles and Bengali spoken dialogue through local Mirli/OmniVoice.** Nyara is you; the green-bearded Old Man carries your assignment to Director Byakoron Singh, who summons the existing four Gemini officers. See [BUREAU_GUIDE.md](BUREAU_GUIDE.md) for the current flow, controls, voice setup, validation and limitations.
+A haunted office adventure set in Calcutta, 1924. You play **Nyara**, a visitor with an assignment for the Bureau of Impossible Affairs. Hand over a letter, watch four officers tackle it, and collect their report in office court. The game combines a walkable Godot diorama with real AI-assisted work, English subtitles, and Bengali voices.
 
-The original React Three Fiber/Rapier game is preserved at [the original prototype](http://127.0.0.1:5173/?legacy=1). The historical gameplay and architecture notes below describe that version. Existing room art, cast and PostgreSQL records are preserved. FastAPI still powers the same four Gemini officers through one provider and key.
+![Nyara on the tram tracks outside the shops in Bhootnath Lane](art-source/quality-review/detailed-bhootnath.png)
 
-## Start locally
+## Run in VS Code
 
-From PowerShell in this folder, after installing the local dependencies:
+Open the project folder in VS Code and use a **PowerShell** terminal. On a fresh Windows checkout with Node.js and Python installed, run setup once. It installs the frontend and Python dependencies and initializes the local PostgreSQL database.
 
 ```powershell
+.\scripts\setup-office.ps1
 .\scripts\start-office.ps1
 ```
 
-Open [the game](http://127.0.0.1:5173/). The script starts missing services without duplicating running ones. For a fresh Windows setup with Node.js and Python installed, first run `.\scripts\setup-office.ps1`. Setup installs the pinned backend requirements, frontend packages and a workspace-local PostgreSQL 17.7 cluster. The cluster uses loopback port 55432 and local development trust authentication; do not expose it publicly.
+On later runs, use only `.\scripts\start-office.ps1`. It opens the game and starts any missing local services. [Play OFFICE.EXE](http://127.0.0.1:5173/)
 
-The repository includes the editable Blender scenes, Godot source and compiled web game. Each installation creates its own database, API configuration and speech cache. Bengali speech on a fresh machine also requires the local [Mirli/Soundbox](https://github.com/mirli-ai/soundbox) service and OmniVoice model; see the [voice section of the bureau guide](BUREAU_GUIDE.md#voice-and-ai). Model weights and locally generated audio caches are excluded from Git.
+Set your **Gemini API key** through the local setup page or in `.env.local` using `.env.example` as a template. Gemini is required to complete a real assignment. The key is read server-side. [Open Gemini setup](http://127.0.0.1:8000/setup)
 
-To run services in separate terminals:
+Bengali speech uses a separate local Mirli/Soundbox service with OmniVoice. The startup script starts the service when it finds an existing workspace installation. Install the voice service and model separately on a fresh machine. Game effects and English subtitles are available independently of speech synthesis. [Voice configuration](BUREAU_GUIDE.md#voice-and-ai)
 
-```powershell
-# Database, when stopped
-.\.local\postgres\pgsql\bin\pg_ctl.exe -D .local\pgdata -l .local\postgres.log -o '-p 55432 -h 127.0.0.1' start
-# API terminal
-.\.venv\Scripts\python.exe -m backend.run
-# Web terminal
-npm run dev
-```
+## How to play
 
-## Gemini configuration
+1. Click **Begin the day** to start in Bhootnath Lane. Enter reception and hand an assignment letter to the Little Old Man.
+2. Choose **Follow the letter** to see him deliver it to Byakoron Singh. The Director summons the four officers by rotary telephone and sends them to their desks.
+3. Explore while the assignment runs. Walk through the market, order tea from Haripada, try the office telephones, or use the stairs to reach the washroom and terrace.
+4. The first brawl is scheduled for one minute after work is assigned. The Office Ghost interrupts the quarrel and sends the officers back to their desks. Later brawls are spaced three to four minutes apart during active work.
+5. After the report passes review, select **Attend the court**. Read the result and pay **five play rupees**. The correspondence wardrobe in Accounts keeps your letters, reports, receipts, and conversations.
 
-Use the local [password field](http://127.0.0.1:8000/setup), or set `GEMINI_API_KEY` in `.env.local`. The key remains server-side, is excluded from version control and is never returned by the API. Do not use a `VITE_` prefix. [`.env.example`](.env.example) lists the supported variables without a credential.
+Try this assignment for a demo.
 
-The configured model is `gemini-3.5-flash-lite`; `GEMINI_MODEL` changes it centrally. Restart the API after changing the model. Saving through the key setup page applies a key immediately. Research defaults to `public_https_fetch`: Gemini proposes relevant URLs and the server retrieves actual public page text before extracting findings. `GEMINI_RESEARCH_TOOL=google_search` selects Google grounding when the project's quota permits it. During integration, text generation worked while Google Search grounding returned HTTP 429; no billing changes were made.
+> Compare three ways the bureau could stop losing case files. Recommend one approach and include a short rollout plan with risks and success measures.
 
-The officers have distinct instructions, inputs and validated outputs: Budho researches; Hijibijbij plans; Udo writes; Kakkeshwar reviews. The Director manages dependencies and permits at most two revisions. Failed work stays failed until resumed. No synthetic report substitutes for a Gemini result. Workers produce documents and do not execute generated shell commands.
+| Officer | Workplace | Assignment stage |
+| --- | --- | --- |
+| Budho | Bhootnath Lane | Researches the problem and gathers evidence |
+| Hijibijbij | Side Lane | Plans the report |
+| Udo | Main Hall | Writes the deliverable |
+| Kakkeshwar Kuchkuche | Accounts | Reviews the draft and requests revisions if needed |
 
-## Original prototype controls
+An interrupted or failed assignment can be resumed from the objective panel. Approved reports and receipts survive a restart.
 
-Clock in, then use:
+### Brahmadaitya’s punishment
 
-| Control | Action |
-|---|---|
-| WASD / arrows | Walk relative to the camera |
-| Shift | Run |
-| Right mouse drag / scroll | Rotate the camera / zoom |
-| E / F | Act on the selected target / inspect |
-| Tab / J | Employee and task interface / journal |
-| Room buttons | Travel to connected environments |
+- After the officers start work, Udo offers to hurry the file for **two play rupees**. Send Mechho Bhoot with the money or ignore the offer. Either choice lets you report Udo.
+- Before paying the court fee, choose **Visit the washroom upstairs**, or walk through the upper landing door. If you only hear the dripping tap, step out and return. Brahmadaitya appears by the third eligible visit. If a brawl is already on screen, the encounter waits for the cutaway to end.
+- Choose **Tell him about Udo’s bribe**. Nyara explains what happened, then the camera cuts to the Main Hall for 16 seconds. **Hold the left mouse button and sweep side to side** to build the whirlwind while *Humbaa Humbaa* plays.
+- If you reload after filing the report, return to the washroom before paying the court. Choose **Replay Brahmadaitya’s verdict** to see the scene again. Replaying leaves your play money and report unchanged.
 
-Select a prop label or employee. Nyara walks into reach before interacting. Collect the dispatch docket in reception and file it at the Director's seal through the corridor. Employees continue work in other rooms. Routines include writing, archive trips, searching, carrying ledgers, typing, approaching the player and starting arguments.
+### Controls
 
-Submit this through **Tasks → Submit to Director**:
+| Input | Action |
+| --- | --- |
+| WASD / Shift | Walk / run |
+| Right mouse drag / scroll | Rotate / zoom the camera |
+| E | Use a nearby door, prop, seat, or character |
+| M | Open **Locations** and walk to a connected room |
+| Esc | Close the current panel |
+| Fullscreen icon | Fill the display for a projector or HDMI screen |
 
-> Research three possible ways to improve the bureau's document management system and prepare a recommendation report.
+The music and sound buttons are separate. The sound button also controls the door jumpscares and punishment audio.
 
-The panel shows actual stage output, tool records, token usage, reviews, errors and the downloadable report. Workers travel to their workstations while their backend stage runs. Tasks and reports survive API restarts. Restarted active assignments become interrupted and can be resumed.
+## Project layout
 
-Productivity and chaos are independent. Approved assignments and paperwork increase productivity; incidents increase chaos. Both can be high. A shift lasts five simulation minutes, pauses in hidden tabs or the art studio, and can end immediately with **End workday**. Advance through the hearing, respond as Nyara and hear the deterministic ruling. Download the case JSON and personalized printable certificate. Day reports save to PostgreSQL with a local fallback.
+| Path | Purpose |
+| --- | --- |
+| [`src/bureau`](src/bureau) | React interface, dialogue, and the Godot bridge |
+| [`godot`](godot) | 3D world, navigation, character animation, and encounters |
+| [`backend`](backend) | FastAPI, Gemini worker orchestration, PostgreSQL, and voice streaming |
+| [`art-source`](art-source) | Editable Blender scenes, rigs, and visual comparisons |
+| [`public/godot`](public/godot) | Playable Godot web export served by Vite |
+| [`tests`](tests) | Browser, frontend, and backend workflow checks |
 
-Sound is synthesized locally and starts from the Clock in gesture. Optional hosted dialogue uses the same Gemini adapter and cannot change game history or verdicts. See [STORY_AUDIO.md](STORY_AUDIO.md).
+Live research defaults to fetching public sources proposed by Gemini. The worker pipeline checks stage outputs and lets quality review request up to two revisions. Dialogue and speech use a local bank and cache for common lines, with streamed Bengali speech for new replies.
 
-## Blender and visual review
-
-- `art-source/bureau-world.blend`: editable room collections plus the new `CAST · articulated ensemble`. Existing rooms and original actors are preserved; the new cast collection is hidden in this environment layout.
-- `art-source/cast-showcase.blend`: opens the new cast for inspection. Select armatures, inspect NLA tracks, or enable optional arm IK constraints for posing.
-- `public/assets/3d/`: nine refined, textured environment GLBs.
-- `public/assets/cast/`: seven skinned GLBs, each with 43 clips and four facial targets. The manifest records the inventory.
-- `scripts/rig_cast.py`, `finish_cast.py`, `cast_showcase.py`: reproducible cast generation, finishing and matched review renders.
-
-Matched comparisons in `art-source/quality-review/` include `before-cast.png` / `after-cast.png`, `before-reception.png` / `after-reception.png`, and `before-exterior.png` / `after-exterior.png`. Browser captures are `playable-hall.png` and `playable-hearing.png`. The [original art documentation](ART_PIPELINE.md) is retained as historical studio reference. **Art studio** still opens the previous inspection controls.
-
-## Verify
+## Build and verify
 
 ```powershell
 npm run build
 npm test
-npm run test:browser
+npx playwright test tests/browser/incident.spec.ts
 .\.venv\Scripts\python.exe -m tests.backend_workflow
-.\.venv\Scripts\python.exe scripts\live_workflow.py
 ```
 
-Browser tests use installed Chrome and the local API/database. They check movement, collision, camera input, interactions, panels, all rooms, persisted hearing reports and certificate download, and assert no browser errors. Engine tests check deterministic scenarios and metric consistency. Backend integration tests use an explicitly fake provider in a temporary database. The separate live script runs the actual sample, saves `art-source/quality-review/live-workflow.json` and fails on missing credentials, quota errors or unapproved output. Pass an assignment UUID to resume an existing failed run.
+The incident browser tests exercise the web export and use a saved-letter fixture. The backend workflow test uses a mock provider with a disposable database. After changing Godot source, install the local Godot executable and web template, then run `npm run build:world` to refresh the web export before building the frontend.
 
-This is a stylized game prototype with modular room transitions, authored skeletal poses, carried props and flat-floor grounding. Runtime terrain foot IK, motion capture and continuous multilevel traversal are not implemented. The physics bundle is large and loaded separately. See [ARCHITECTURE.md](ARCHITECTURE.md) for boundaries and limits.
+The original React Three Fiber prototype is still available at [/?legacy=1](http://127.0.0.1:5173/?legacy=1). See the [Bureau guide](BUREAU_GUIDE.md) for detailed gameplay and asset builds, [art pipeline](ART_PIPELINE.md) for the Blender workflow, and [architecture notes](ARCHITECTURE.md) for the original prototype.

@@ -470,7 +470,7 @@ func command(data: Dictionary) -> void:
 	match data.get("type",""):
 		"summon":incident.summon("mecho_bhoot")
 		"washroom":
-			if incident.state in ["offered","paid"] and room != "washroom":walk_to("washroom")
+			if incident.can_report() and room != "washroom":walk_to("washroom")
 		"incident":incident.resolve(String(data.get("choice","")))
 		"terrace_beat":incident.terrace_beat(int(data.get("index",0)))
 		"terrace_end":incident.end_terrace()
@@ -1061,7 +1061,7 @@ func snapshot() -> Dictionary:
 	for id: String in actors:
 		var actor: BureauActor = actors[id]
 		visible_actors.append({"id":id,"room":actor.room,"x":actor.position.x,"y":actor.position.y,"z":actor.position.z,"action":actor.action,"carrying":actor.carrying,"seat":actor.seat_id,"seating":actor.seating_state})
-	return {"incident":{"scene":incident.scene,"state":incident.state,"guest":incident.guest,"missed":incident.missed,"force":incident.force,"elapsed":clock-incident.began},"room":room,"floor":rooms[room].get("floor",1),"indoor":enclosure.indoor,"street_visible":neighbourhood.visible,"folklore_actions":folklore.actions,"flow":flow,"chaos":cycle.phase,"next_chaos":maxf(0,cycle.next_start-cycle.clock),"context":context(),"context_label":context_label(),"walking_to":walking_to,"doors":doors.snapshot(room),"phone":{"state":phone_state,"callee":phone_callee},"hall_lamp":hall_lamp_on,"actors":visible_actors,"time":clock,"tea":{"state":tea_state,"servings":tea_servings},"background_people":neighbourhood.crowd.size(),"player":{"x":actors.nyara.position.x,"y":actors.nyara.position.y,"z":actors.nyara.position.z}}
+	return {"incident":{"scene":incident.scene,"state":incident.state,"guest":incident.guest,"can_report":incident.can_report(),"missed":incident.missed,"force":incident.force,"elapsed":clock-incident.began},"room":room,"floor":rooms[room].get("floor",1),"indoor":enclosure.indoor,"street_visible":neighbourhood.visible,"folklore_actions":folklore.actions,"flow":flow,"chaos":cycle.phase,"next_chaos":maxf(0,cycle.next_start-cycle.clock),"context":context(),"context_label":context_label(),"walking_to":walking_to,"doors":doors.snapshot(room),"phone":{"state":phone_state,"callee":phone_callee},"hall_lamp":hall_lamp_on,"actors":visible_actors,"time":clock,"tea":{"state":tea_state,"servings":tea_servings},"background_people":neighbourhood.crowd.size(),"player":{"x":actors.nyara.position.x,"y":actors.nyara.position.y,"z":actors.nyara.position.z}}
 
 func emit(event: String,data: Dictionary) -> void:
 	if OS.has_feature("web") and viewport_window:

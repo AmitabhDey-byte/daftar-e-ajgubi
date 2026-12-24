@@ -10,6 +10,7 @@ var guest := ""
 var visits := 0
 var missed := false
 var pending_witness := false
+var punishment_seen := false
 var scene := ""
 var began := 0.0
 var seen := false
@@ -76,8 +77,14 @@ func start(value: String) -> void:
 	world.actors.udo.speed = saved_speed*1.38 if state == "paid" else saved_speed
 	visits = 0
 	missed = false
-	pending_witness = false
-	# If the letter arrives while already upstairs, roll once Nyara comes back.
+	punishment_seen = false
+	pending_witness = world.room == "washroom" and can_report()
+
+func can_report() -> bool:
+	return not punishment_seen and state in ["offered","paid","reported"]
+
+func can_start_encounter() -> bool:
+	return scene == "" and world.transition_to == "" and world.cycle.phase not in ["fighting","ghost"]
 
 func owns(id: String) -> bool:
 	return id in ["nalin","charu"] or id == guest
@@ -87,22 +94,22 @@ func enter_room() -> void:
 	roof_lamp.visible = world.room == "terrace"
 	missed = false
 	pending_witness = false
-	if world.room != "washroom" or state not in ["offered","paid"]:return
-	if world.cycle.phase != "quiet":
+	if world.room != "washroom" or not can_report():return
+	if not can_start_encounter():
 		pending_witness = true
 		return
 	roll_witness()
 
 func roll_witness() -> void:
 	visits += 1
-	if visits < 3 and randf() >= .58:
+	if state != "reported" and visits < 3 and randf() >= .58:
 		missed = true
 		return
 	summon("brahmadaitya")
 
 func summon(id: String) -> void:
-	if scene != "" or world.transition_to != "" or world.cycle.phase != "quiet":return
-	if id == "mecho_bhoot" and state != "offered":return
+	if not can_start_encounter():return
+	if id == "mecho_bhoot" and (state != "offered" or world.cycle.phase != "quiet"):return
 	release_guest()
 	guest = id
 	var a: BureauActor = world.actors[id]
@@ -172,8 +179,9 @@ func resolve(choice: String) -> void:
 				coin.material_override = gold
 				world.add_child(coin)
 				coins.append(coin)
-	elif choice == "report" and state in ["offered","paid"] and guest == "brahmadaitya":
+	elif choice == "report" and can_report() and guest == "brahmadaitya":
 		state = "reported"
+		punishment_seen = true
 		world.actors.udo.speed = saved_speed
 		scene = "confession"
 		began = world.clock
@@ -182,7 +190,7 @@ func resolve(choice: String) -> void:
 		cue("confessed")
 
 func tick(delta: float) -> void:
-	if pending_witness and world.room == "washroom" and world.cycle.phase == "quiet" and scene == "" and world.transition_to == "":
+	if pending_witness and world.room == "washroom" and can_report() and can_start_encounter():
 		pending_witness = false
 		roll_witness()
 	var t: float = world.clock-began
@@ -206,7 +214,7 @@ func tick(delta: float) -> void:
 			if elapsed>=1.3:
 				release_guest()
 				cue("delivered")
-		elif world.flat_distance(a.position,player.position)>2.7:
+		elif guest != "brahmadaitya" and world.flat_distance(a.position,player.position)>2.7:
 			release_guest()
 			cue("dismiss")
 	if world.room == "terrace":terrace(t,delta)
@@ -235,7 +243,7 @@ func terrace(t: float,delta: float) -> void:
 	var p: Vector3 = world.actors.nyara.position
 	var man: BureauActor = world.actors.nalin
 	var lady: BureauActor = world.actors.charu
-	if not seen and scene == "" and world.cycle.phase == "quiet" and p.z < -2.18 and p.distance_to(ROOF)<3.35 and not world.blocked:
+	if not seen and can_start_encounter() and p.z < -2.18 and p.distance_to(ROOF)<3.35 and not world.blocked:
 		seen = true
 		terrace_index = -1
 		scene = "kiss"

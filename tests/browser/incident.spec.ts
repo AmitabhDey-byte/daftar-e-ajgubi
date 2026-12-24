@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 test.use({viewport:{width:1280,height:800}});
 
-test('two-rupee offer, spectral reckoning, and terrace surprise',async({page})=>{
+test('two-rupee offer, spectral reckoning, and terrace surprise',async({page},testInfo)=>{
   test.setTimeout(310000);
   const errors:string[]=[];
   page.on('pageerror',e=>errors.push(e.message));
@@ -30,7 +30,7 @@ test('two-rupee offer, spectral reckoning, and terrace surprise',async({page})=>
     if(choice==='pay'){letter.incident.bribe_paid=true;letter.incident.balance_after=98;}
     return route.fulfill({json:letter});
   });
-  const screenshot=async(name:string)=>page.screenshot({path:'art-source/quality-review/'+name+'.png'});
+  const screenshot=async(name:string)=>page.screenshot({path:testInfo.outputPath(name+'.png')});
   const go=async(name:string,room:string)=>{
     await page.getByRole('button',{name:'Locations M'}).click();
     await page.getByRole('button',{name:'Walk to '+name,exact:true}).click();
@@ -116,4 +116,30 @@ test('two-rupee offer, spectral reckoning, and terrace surprise',async({page})=>
   await page.getByRole('button',{name:'Back to the roof'}).click();
   await scene('free');
   expect(errors).toEqual([]);
+});
+
+test('a saved bribe report can replay the verdict after reloading the office',async({page})=>{
+  test.setTimeout(120000);
+  const letter={id:'saved-report',phase:'courtroom',task_id:null,fee:5,incident:{state:'reported',bribe_paid:false}};
+  let reports=0;
+  await page.route('**/api/bureau/session/*',route=>route.fulfill({json:{wallet:100,commissions:[letter],conversations:[]}}));
+  await page.route('**/api/bureau/letters/saved-report/advance',route=>route.fulfill({json:letter}));
+  await page.route('**/api/bureau/letters/saved-report/incident',route=>{
+    expect(route.request().postDataJSON().choice).toBe('report');
+    reports++;
+    return route.fulfill({json:letter});
+  });
+  await page.goto('/');
+  await page.getByRole('button',{name:'Mute voices'}).click();
+  await page.getByRole('button',{name:'Begin the day',exact:true}).click({timeout:45000});
+  await page.getByRole('button',{name:'Visit the washroom upstairs'}).click();
+  const replay=page.getByRole('button',{name:'Replay Brahmadaitya’s verdict'});
+  await expect(replay).toBeEnabled({timeout:50000});
+  await replay.click();
+  const office=page.locator('main');
+  await expect(office).toHaveAttribute('data-scene','punishment',{timeout:20000});
+  await expect(page.getByRole('meter',{name:'Whirlwind strength'})).toBeVisible();
+  await expect(office).toHaveAttribute('data-scene','free',{timeout:35000});
+  await expect(office).toHaveAttribute('data-room','washroom');
+  expect(reports).toBe(1);
 });

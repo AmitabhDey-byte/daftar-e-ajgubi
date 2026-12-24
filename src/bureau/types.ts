@@ -10,7 +10,7 @@ export type Line={speaker:Actor;text:string;spoken_text?:string;audio_url?:strin
 export type Exchange={id:string;scene:string;user_text:string;recipient:Actor;lines:Line[];source:'gemini'|'scripted'|'bank';error:string|null;at:number};
 export type Session={wallet:number;commissions:Commission[];conversations:{document:Exchange;created_at:string}[]};
 export type Snapshot={
-  incident?:{scene:string;state:string;guest:string;missed:boolean;force:number;elapsed:number};
+  incident?:{scene:string;state:string;guest:string;can_report:boolean;missed:boolean;force:number;elapsed:number};
   room:Room;floor?:number;indoor?:boolean;street_visible?:boolean;
   folklore_actions?:Partial<Record<Actor,{start:number;until:number;action:string}>>;
   flow:string;chaos:string;context:string;context_label?:string;walking_to?:Room|'';
